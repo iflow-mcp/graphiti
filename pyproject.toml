@@ -1,5 +1,5 @@
 [project]
-name = "graphiti-core"
+name = "iflow-mcp_graphiti-core"
 description = "A temporal graph building library"
 version = "0.24.1"
 authors = [
@@ -18,8 +18,15 @@ dependencies = [
     "tenacity>=9.0.0",
     "numpy>=1.0.0",
     "python-dotenv>=1.0.1",
-    "posthog>=3.0.0"
+    "posthog>=3.0.0",
+    "mcp>=1.9.4",
+    "pydantic-settings>=2.0.0",
+    "pyyaml>=6.0",
+    "typing-extensions>=4.0.0"
 ]
+
+[project.scripts]
+graphiti-mcp = "mcp_server.src.graphiti_mcp_server:main"
 
 [project.urls]
 Homepage = "https://help.getzep.com/graphiti/graphiti/overview"
@@ -62,6 +69,9 @@ dev = [
     "ruff>=0.7.1",
     "opentelemetry-sdk>=1.20.0",
 ]
+
+[tool.hatch.build.targets.wheel]
+packages = ["graphiti_core", "mcp_server"]
 
 [build-system]
 requires = ["hatchling"]
